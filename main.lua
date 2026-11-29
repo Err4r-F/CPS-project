@@ -3,7 +3,7 @@ local time_setting
 local clicks
 local clicked
 local state
-local font_sizes
+local fonts
 local timer_started
 local times = {1, 3, 5, 10, 30, 60}
 local selected_time_index = 1
@@ -34,7 +34,10 @@ end
 
 function love.load()
     resetGame()
-    font_sizes = { medium = 26, large = 40 }
+    fonts = {
+        medium = love.graphics.newFont(26),
+        large = love.graphics.newFont(40)
+    }
 end
 
 function love.update(dt)
@@ -51,17 +54,16 @@ function love.update(dt)
     end
 end
 
-local function changeFontSize(font_size)
-    local font = love.graphics.newFont(font_size)
+local function setFont(font)
     love.graphics.setFont(font)
 end
 
 local function drawMenu(width, height)
     love.graphics.rectangle("fill", 100, 250, 200, 50) -- Draw the play button
     love.graphics.rectangle("fill", width - 350, 250, 200, 50) -- Draw the exit button
-    changeFontSize(font_sizes.large)
+    setFont(fonts.large)
     love.graphics.print("Menu", width / 2.4, 25)
-    changeFontSize(font_sizes.medium)
+    setFont(fonts.medium)
     love.graphics.setColor(0, 0, 0)
     love.graphics.printf("Start Clicking", 100, 260, 200, "center")
     love.graphics.printf("Exit", width - 350, 260, 200, "center")
@@ -69,7 +71,7 @@ local function drawMenu(width, height)
 end
 
 local function drawScore(width, height)
-    changeFontSize(font_sizes.large)
+    setFont(fonts.large)
     love.graphics.printf("Time's Up!", 0, 100, width, "center")
     love.graphics.printf("Total Clicks: " .. clicks, 0, 200, width, "center")
     love.graphics.printf("Click Rate: " .. string.format("%.2f", clicks / selected_time) .. " clicks/sec", 0, 250, width, "center")
@@ -78,12 +80,12 @@ local function drawScore(width, height)
     love.graphics.setColor(0, 0, 0)
     love.graphics.printf("Change Time Setting", width / 2 - 100, 402, 200, "center")
     love.graphics.setColor(1, 1, 1)
-    changeFontSize(font_sizes.medium)
+    setFont(fonts.medium)
     love.graphics.printf("Press 'R' to Restart", 0, 500, width, "center")
 end
 
 local function drawClicking(width, height)
-    changeFontSize(font_sizes.medium)
+    setFont(fonts.medium)
     love.graphics.printf("Time Remaining: " .. string.format("%.2f", time_setting), 0, 10, width, "center")
     love.graphics.printf("Clicks: " .. clicks, 0, height / 2, width, "center")
     if not timer_started then
