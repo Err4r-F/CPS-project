@@ -72,13 +72,14 @@ end
 
 local function drawScore(width, height)
     setFont(fonts.large)
-    love.graphics.printf("Time's Up!", 0, 100, width, "center")
-    love.graphics.printf("Total Clicks: " .. clicks, 0, 200, width, "center")
+    love.graphics.printf("Time's Up!", 0, 50, width, "center")
+    love.graphics.printf("Total Clicks: " .. clicks, 0, 150, width, "center")
     love.graphics.printf("Click Rate: " .. string.format("%.2f", clicks / selected_time) .. " clicks/sec", 0, 250, width, "center")
-    love.graphics.printf("Time Setting: " .. selected_time .. " sec", 0, 300, width, "center")
+    love.graphics.printf("Time Setting: " .. selected_time .. " sec", 0, 200, width, "center")
+    love.graphics.printf("Change Time Setting:", 0, 350, width, "center")
     love.graphics.rectangle("fill", width / 2 - 100, 400, 200, 50) -- Draw the time_setting change button
     love.graphics.setColor(0, 0, 0)
-    love.graphics.printf("Change Time Setting", width / 2 - 100, 402, 200, "center")
+    love.graphics.printf("Change", width / 2 - 100, 402, 200, "center")
     love.graphics.setColor(1, 1, 1)
     setFont(fonts.medium)
     love.graphics.printf("Press 'R' to Restart", 0, 500, width, "center")
@@ -87,7 +88,7 @@ end
 local function drawClicking(width, height)
     setFont(fonts.medium)
     love.graphics.printf("Time Remaining: " .. string.format("%.2f", time_setting), 0, 10, width, "center")
-    love.graphics.printf("Clicks: " .. clicks, 0, height / 2, width, "center")
+    love.graphics.printf("Clicks: " .. clicks, 0, height / 1.5, width, "center")
     if not timer_started then
         love.graphics.printf("Click to start!", 0, height / 2 + 50, width, "center")
     end
